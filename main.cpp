@@ -18,9 +18,9 @@ int main (int argc, char* argv[]) {
     MyManager.InputData.sciezka_home_dir, MyManager.InputData.sciezka_shell);
 
     std::cout << "SIGMAAA";
-    for (int i{}; i < MyManager.InputData.nazwyUzytkownikow.size (); i++) {
-        std::cout << MyManager.InputData.nazwyUzytkownikow[i].c_str ();
-        wprintw (MyManager.windowsToShow.userWindow,
+
+    for (int i{}, y{ 1 }; i < MyManager.InputData.nazwyUzytkownikow.size (); i++, y++) {
+        mvwprintw (MyManager.windowsToShow.userWindow, y, 1,
         MyManager.InputData.nazwyUzytkownikow[i].c_str ());
     }
 
