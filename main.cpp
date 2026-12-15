@@ -1,4 +1,5 @@
 #include "userManager.h"
+#include <iostream>
 #include <ncurses.h>
 int main (int argc, char* argv[]) {
     initscr ();
@@ -6,25 +7,22 @@ int main (int argc, char* argv[]) {
     manager MyManager;
     cbreak ();
     refresh ();
-    MyManager.windowsToShow.MainWindow = MyManager.windowManager.createWindow (
-    MyManager.windowsToShow.MainWindow, MyManager.windowManager.width,
-    MyManager.windowManager.height, MyManager.windowManager.startx,
-    MyManager.windowManager.starty, MyManager.windowsToShow.windowBorders);
-    MyManager.windowsToShow.userWindow = MyManager.windowManager.createWindow (
-    MyManager.windowsToShow.userWindow, MyManager.windowManager.width / 4,
-    MyManager.windowManager.height - 5, MyManager.windowManager.startx + 5,
-    MyManager.windowManager.starty + 2, MyManager.windowsToShow.windowBorders);
-    MyManager.windowsToShow.InfoWindow =
-    MyManager.windowManager.createWindow (MyManager.windowsToShow.InfoWindow,
-    MyManager.windowManager.width / 2, MyManager.windowManager.height - 5,
-    MyManager.windowManager.startx + 5 + MyManager.windowManager.width / 4,
-    MyManager.windowManager.starty + 2, MyManager.windowsToShow.windowBorders);
-
+    MyManager.windowManager.WindowInit (MyManager.windowsToShow, MyManager.ToWrite);
     refresh ();
-    MyManager.ToWrite.MakeSignature (MyManager.windowsToShow.MainWindow, "MAIN WINDOW");
     wrefresh (MyManager.windowsToShow.MainWindow);
-    MyManager.ToWrite.MakeSignature (MyManager.windowsToShow.userWindow, "USER WINDOW");
-    MyManager.ToWrite.MakeSignature (MyManager.windowsToShow.InfoWindow, "INFO WINDOW");
+
+    wrefresh (MyManager.windowsToShow.userWindow);
+    refresh ();
+    MyManager.InputData.readPasswd (MyManager.InputData.nazwyUzytkownikow,
+    MyManager.InputData.id_grup, MyManager.InputData.nazwy_uslug,
+    MyManager.InputData.sciezka_home_dir, MyManager.InputData.sciezka_shell);
+
+    std::cout << "SIGMAAA";
+    for (int i{}; i < MyManager.InputData.nazwyUzytkownikow.size (); i++) {
+        std::cout << MyManager.InputData.nazwyUzytkownikow[i].c_str ();
+        wprintw (MyManager.windowsToShow.userWindow,
+        MyManager.InputData.nazwyUzytkownikow[i].c_str ());
+    }
 
     wrefresh (MyManager.windowsToShow.userWindow);
     refresh ();
