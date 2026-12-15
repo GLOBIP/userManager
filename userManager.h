@@ -1,0 +1,34 @@
+#include <ncurses.h>
+#pragma once
+struct WindowsShown {
+    bool windowBorders{ true };
+    WINDOW* MainWindow{};
+    WINDOW* userWindow{};
+    WINDOW* InfoWindow{};
+};
+struct TextWindows {
+    bool windowBorders{ false };
+    WINDOW* text_userWindow{};
+    WINDOW* text_InfoWindow{};
+};
+class writer {
+    public:
+    void MakeSignature (WINDOW* window, const char* signature);
+};
+class WindowManager {
+    public:
+    int height{ 25 };
+    int width{ 120 };
+    int starty = (LINES - height) / 2;
+    int startx = (COLS - width) / 2;
+    WINDOW* createWindow (WINDOW* window, int width, int height, int startx, int starty, bool borders);
+    void deleteWindow (WINDOW* window);
+};
+
+class manager {
+    public:
+    WindowsShown windowsToShow;
+    TextWindows windowsToWrite;
+    WindowManager windowManager;
+    writer ToWrite;
+};
