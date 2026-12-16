@@ -1,4 +1,5 @@
 #include "userManager.h"
+#include <array>
 #include <fstream>
 
 #include <string>
@@ -12,115 +13,60 @@ void reader::readFile (const char* path, std::vector<std::string>& etc) {
     }
     userplik.close ();
 }
-
-void reader::readPasswd (std::vector<std::string>& nazwyUzytkownikow,
-std::vector<std::string>& id_grup,
-std::vector<std::string>& nazwy_uslug,
-std::vector<std::string>& sciezka_home_dir,
-std::vector<std::string>& sciezka_shell) {
+void reader::SaveDataFilePasswd (std::array<std::vector<std::string>, 7>& passwdData) {
     std::vector<std::string> etcPasswd;
     readFile ("/etc/passwd", etcPasswd);
-    std::string uzytkownik{};
-    std::string grupa{};
-    std::string usluga{};
-    std::string sciezka_home{};
-    std::string sciezka_Doshella{};
-    std::string type = "user";
+    std::string userData[7] = {};
+    // 0 - login_name
+    //  1 - optional encrypted password
+    // 2 - numerical_user_ID
+    // 3 - numerical_group_ID
+    // 4 - user_name_comment
+    // 5 user_home_dir
+    // 6 - user_command_interpreter
     for (int i{}; i < etcPasswd.size (); i++) { // PO KAZDYM KONCIE
-        uzytkownik = "";
-        grupa = "";
-        usluga = "";
-        sciezka_home = "";
-        sciezka_Doshella = "";
-        for (int j{}; j < etcPasswd[i].length (); j++) { // PO LITERCE LINIJKI
+                                                // CLEARING userData ARRAY
+        for (int j{}, whichUserData{}; j < etcPasswd[i].length (); j++) { // PO LITERCE LINIJKI
             if (etcPasswd[i][j] == ':') {
-                if (type == "user") {
-                    // nazwyUzytkownikow.push_back (uzytkownik);
-                    type = "group_id";
-                    j = j + 2;
-                } else if (type == "group_id") {
-                    // id_grup.push_back (grupa);
-                    type = "group_id2";
-                } else if (type == "group_id2") {
-                    type = "name_uslugi";
-                } else if (type == "name_uslugi") {
-                    //  nazwy_uslug.push_back (usluga);
-                    type = "sciezka_home";
-                } else if (type == "sciezka_home") {
-                    // sciezka_home_dir.push_back (usluga);
-                    type = "sciezka_doShella";
-
-                } else if (type == "sciezka_doShella") {
-                    // sciezka_shell.push_back (usluga);
-                    type = "user";
-                }
-                continue;
+                whichUserData++;
             }
-            if (type == "user")
-                uzytkownik.push_back (etcPasswd[i][j]);
-            else if (type == "group_id") {
-                grupa.push_back (etcPasswd[i][j]);
-            } else if (type == "name_uslugi") {
-                usluga.push_back (etcPasswd[i][j]);
-            } else if (type == "sciezka_home") {
-                sciezka_home.push_back (etcPasswd[i][j]);
-            } else if (type == "sciezka_doShella") {
-                sciezka_Doshella.push_back (etcPasswd[i][j]);
-            }
+            userData[whichUserData].push_back (etcPasswd[i][j]);
         }
-
-        nazwyUzytkownikow.push_back (uzytkownik);
-
-        id_grup.push_back (grupa);
-        nazwy_uslug.push_back (usluga);
-        sciezka_home_dir.push_back (sciezka_home);
-        sciezka_shell.push_back (sciezka_Doshella);
-        type = "user";
+        for (int i{}; i < 7; i++) {
+            if (i != 0) {
+                userData[i] = userData[i].erase (0, 1); // DELETE FIRST DOT
+            }
+            passwdData[i].push_back (userData[i]);
+            userData[i] = "";
+        }
     }
 }
-void reader::readGroups (std::vector<std::string>& nazwa_grup,
-std::vector<std::string>& GIDtab,
-std::vector<std::string>& lista_uz) {
+void reader::SaveDataFileGroup (std::array<std::vector<std::string>, 4>& etcgroupData) {
 
     std::vector<std::string> etcGroup;
     readFile ("/etc/group", etcGroup);
 
-    std::string nazwa_grupa{};
-    std::string GID{};
-    std::string uzytkownia{};
-    std::string type = "grupa";
+    // 0-group name
+    // 1 - password
+    // 2 - GID
+    // 3 - user_list
+
+    std::string groupData[4] = {};
+
     for (int i{}; i < etcGroup.size (); i++) { // PO KAZDYM KONCIE
-        nazwa_grupa = "";
-        GID = "";
-        uzytkownia = "";
-        for (int j{}; j < etcGroup[i].length (); j++) { // PO LITERCE LINIJKI
+                                               // CLEARING userData ARRAY
+        for (int j{}, whichGroupData{}; j < etcGroup[i].length (); j++) { // PO LITERCE LINIJKI
             if (etcGroup[i][j] == ':') {
-                if (type == "grupa") {
-                    // nazwyUzytkownikow.push_back (uzytkownik);
-                    type = "group_id";
-                    j = j + 2;
-                } else if (type == "group_id") {
-                    // id_grup.push_back (grupa);
-                    type = "uzytkownicy";
-                } else if (type == "uzytkownicy") {
-                    //  nazwy_uslug.push_back (usluga);
-                    type = "grupa";
-                }
-                continue;
+                whichGroupData++;
             }
-            if (type == "grupa")
-                nazwa_grupa.push_back (etcGroup[i][j]);
-            else if (type == "group_id") {
-                GID.push_back (etcGroup[i][j]);
-            } else if (type == "uzytkownicy") {
-                uzytkownia.push_back (etcGroup[i][j]);
-            }
+            groupData[whichGroupData].push_back (etcGroup[i][j]);
         }
-
-        nazwa_grup.push_back (nazwa_grupa);
-
-        GIDtab.push_back (GID);
-        lista_uz.push_back (uzytkownia);
-        type = "grupa";
+        for (int i{}; i < 4; i++) {
+            if (i != 0) {
+                groupData[i] = groupData[i].erase (0, 1); // DELETE FIRST DOT
+            }
+            etcgroupData[i].push_back (groupData[i]);
+            groupData[i] = "";
+        }
     }
 }

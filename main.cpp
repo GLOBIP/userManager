@@ -1,6 +1,7 @@
 #include "userManager.h"
 #include <iostream>
 #include <ncurses.h>
+#include <string>
 int main (int argc, char* argv[]) {
     initscr ();
     int ch;
@@ -13,15 +14,11 @@ int main (int argc, char* argv[]) {
 
     wrefresh (MyManager.windowsToShow.userWindow);
     refresh ();
-    MyManager.InputData.readPasswd (MyManager.InputData.nazwyUzytkownikow,
-    MyManager.InputData.id_grup, MyManager.InputData.nazwy_uslug,
-    MyManager.InputData.sciezka_home_dir, MyManager.InputData.sciezka_shell);
+    MyManager.InputData.SaveDataFilePasswd (MyManager.InputData.passwdData);
 
-    std::cout << "SIGMAAA";
-
-    for (int i{}, y{ 1 }; i < MyManager.InputData.nazwyUzytkownikow.size (); i++, y++) {
+    for (int i{}, y{}; i < MyManager.InputData.passwdData[0].size (); i++, y++) {
         mvwprintw (MyManager.windowsToShow.userWindow, y, 1,
-        MyManager.InputData.nazwyUzytkownikow[i].c_str ());
+        MyManager.InputData.passwdData[0][i].c_str ());
     }
 
     wrefresh (MyManager.windowsToShow.userWindow);
