@@ -21,7 +21,7 @@ class writer {
     public:
     void MakeSignature (WINDOW* window, const char* signature);
     void writeMessage (WINDOW* window, const char* message, int x, int y);
-    void writeUsernameGroup (std::vector<WINDOW*> text_userWindow,
+    void writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
     std::map<std::string, std::string> connector,
     int width,
     int height,
