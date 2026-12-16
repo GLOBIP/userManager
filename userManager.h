@@ -1,8 +1,11 @@
+
+#pragma once
+
 #include <array>
+#include <map>
 #include <ncurses.h>
 #include <string>
 #include <vector>
-#pragma once
 struct WindowsShown {
     bool windowBorders{ true };
     WINDOW* MainWindow{};
@@ -25,8 +28,13 @@ class reader {
     public:
     std::array<std::vector<std::string>, 7> passwdData{};
     std::array<std::vector<std::string>, 4> etcgroupData{};
+    std::map<std::string, std::string> connector{};
+
     void SaveDataFileGroup (std::array<std::vector<std::string>, 4>& etcgroupData);
     void SaveDataFilePasswd (std::array<std::vector<std::string>, 7>& passwdData);
+    void ConnectivityGID (const std::array<std::vector<std::string>, 4>& etcgroupData,
+    const std::array<std::vector<std::string>, 7>& passwdData,
+    std::map<std::string, std::string>& connector);
 };
 class WindowManager {
     public:

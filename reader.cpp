@@ -2,9 +2,9 @@
 #include <array>
 #include <fstream>
 
+#include <map>
 #include <string>
 #include <vector>
-
 void reader::readFile (const char* path, std::vector<std::string>& etc) {
     std::ifstream userplik (path);
     std::string saveTo;
@@ -67,6 +67,20 @@ void reader::SaveDataFileGroup (std::array<std::vector<std::string>, 4>& etcgrou
             }
             etcgroupData[i].push_back (groupData[i]);
             groupData[i] = "";
+        }
+    }
+}
+
+void reader::ConnectivityGID (const std::array<std::vector<std::string>, 4>& etcgroupData,
+const std::array<std::vector<std::string>, 7>& passwdData,
+std::map<std::string, std::string>& connector) {
+
+    for (int i{}; i < etcgroupData[2].size (); i++) {
+
+        for (int j{}; j < passwdData[3].size (); j++) {
+            if (etcgroupData[2][i] == passwdData[3][j]) {
+                connector.insert ({ etcgroupData[2][i], passwdData[0][j] });
+            }
         }
     }
 }
