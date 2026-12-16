@@ -39,3 +39,34 @@ int startyUser) {
         y = y + 3;
     }
 }
+void writer::writeDataUser (std::vector<WINDOW*>& text_InfoWindow,
+
+std::array<std::vector<std::string>, 7> passwdData,
+int width,
+int height,
+int startxUser,
+int startyUser) {
+    int index{};
+    int counter{};
+    int minusY{ 3 };
+    std::string informationstr{};
+    std::vector<std::string> informationArray{};
+    for (int i{}; i < passwdData[0].size (); i++) {
+        informationstr = "";
+        for (auto information : passwdData) {
+            informationstr += information[i];
+        }
+        informationArray.push_back (informationstr);
+    }
+    for (int j{}; j < informationArray.size (); j++) {
+        text_InfoWindow.push_back (
+        newwin (height - 2, width - 2, startyUser + 1, startxUser + 1));
+        box (text_InfoWindow[counter], 0, 0);
+        mvwprintw (text_InfoWindow[counter], 1, 1, informationArray[j].c_str ());
+
+        wrefresh (text_InfoWindow[counter]);
+        refresh ();
+
+        counter++;
+    }
+}

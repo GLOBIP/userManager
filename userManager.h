@@ -22,7 +22,15 @@ class writer {
     void MakeSignature (WINDOW* window, const char* signature);
     void writeMessage (WINDOW* window, const char* message, int x, int y);
     void writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
+
     std::map<std::string, std::string> connector,
+    int width,
+    int height,
+    int startxUser,
+    int startyUser);
+    void writeDataUser (std::vector<WINDOW*>& text_InfoWindow,
+
+    std::array<std::vector<std::string>, 7> passwdData,
     int width,
     int height,
     int startxUser,
@@ -55,13 +63,20 @@ class WindowManager {
     int startxUser{ startx + 5 };
     int startyUser{ starty + 2 };
 
+    int widthInfo{ width / 2 };
+    int heightInfo{ height - 5 };
+    int startxInfo{ startx + 5 + width / 4 };
+    int startyInfo{ starty + 2 };
+
     WINDOW* createWindow (WINDOW* window, int width, int height, int startx, int starty, bool borders);
     void deleteWindow (WINDOW* window);
     void WindowInit (WindowsShown& windowsToShow, writer& ToWrite);
 };
 class cursor {
+    int character{};
 
-    void CursorTack ();
+    public:
+    void CursorTack (const std::vector<WINDOW*>& text_userWindow);
 };
 class manager {
     public:
@@ -70,4 +85,5 @@ class manager {
     WindowManager windowManager;
     writer ToWrite;
     reader InputData;
+    cursor myCursor;
 };
