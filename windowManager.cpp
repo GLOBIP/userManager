@@ -22,9 +22,11 @@ void WindowManager::WindowInit (WindowsShown& windowsToShow, writer& ToWrite) {
     windowsToShow.MainWindow = createWindow (windowsToShow.MainWindow, width,
     height, startx, starty, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.MainWindow, "MAIN WINDOW");
+
     windowsToShow.userWindow = createWindow (windowsToShow.userWindow,
     width / 4, height - 5, startx + 5, starty + 2, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.userWindow, "USER WINDOW");
+
     windowsToShow.InfoWindow = createWindow (windowsToShow.InfoWindow, width / 2,
     height - 5, startx + 5 + width / 4, starty + 2, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.InfoWindow, "INFO WINDOW");

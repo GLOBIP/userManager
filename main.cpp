@@ -9,12 +9,19 @@ int main (int argc, char* argv[]) {
     cbreak ();
     refresh ();
     MyManager.windowManager.WindowInit (MyManager.windowsToShow, MyManager.ToWrite);
+
     MyManager.InputData.SaveDataFilePasswd (MyManager.InputData.passwdData);
+
     MyManager.InputData.SaveDataFileGroup (MyManager.InputData.etcgroupData);
+
     MyManager.InputData.ConnectivityGID (MyManager.InputData.etcgroupData,
     MyManager.InputData.passwdData, MyManager.InputData.connector);
-    MyManager.ToWrite.writeUsernameGroup (
-    MyManager.windowsToShow.userWindow, MyManager.InputData.connector);
+
+    MyManager.ToWrite.writeUsernameGroup (MyManager.windowsToWrite.text_userWindow,
+    MyManager.InputData.connector, MyManager.windowManager.widthUser,
+    MyManager.windowManager.heightUser, MyManager.windowManager.startxUser,
+    MyManager.windowManager.startyUser);
+
     wrefresh (MyManager.windowsToShow.userWindow);
     refresh ();
     ch = getch ();

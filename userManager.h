@@ -14,14 +14,19 @@ struct WindowsShown {
 };
 struct TextWindows {
     bool windowBorders{ false };
-    WINDOW* text_userWindow{};
-    WINDOW* text_InfoWindow{};
+    std::vector<WINDOW*> text_userWindow{};
+    std::vector<WINDOW*> text_InfoWindow{};
 };
 class writer {
     public:
     void MakeSignature (WINDOW* window, const char* signature);
     void writeMessage (WINDOW* window, const char* message, int x, int y);
-    void writeUsernameGroup (WINDOW* window, std::map<std::string, std::string> connector);
+    void writeUsernameGroup (std::vector<WINDOW*> text_userWindow,
+    std::map<std::string, std::string> connector,
+    int width,
+    int height,
+    int startxUser,
+    int startyUser);
 };
 class reader {
 
@@ -44,11 +49,20 @@ class WindowManager {
     int width{ 120 };
     int starty = (LINES - height) / 2;
     int startx = (COLS - width) / 2;
+
+    int widthUser{ width / 4 };
+    int heightUser{ height - 5 };
+    int startxUser{ startx + 5 };
+    int startyUser{ starty + 2 };
+
     WINDOW* createWindow (WINDOW* window, int width, int height, int startx, int starty, bool borders);
     void deleteWindow (WINDOW* window);
     void WindowInit (WindowsShown& windowsToShow, writer& ToWrite);
 };
-class cursor {};
+class cursor {
+
+    void CursorTack ();
+};
 class manager {
     public:
     WindowsShown windowsToShow;
