@@ -20,6 +20,8 @@ struct TextWindows {
 class writer {
     public:
     void MakeSignature (WINDOW* window, const char* signature);
+    void writeMessage (WINDOW* window, const char* message, int x, int y);
+    void writeUsernameGroup (WINDOW* window, std::map<std::string, std::string> connector);
 };
 class reader {
 
@@ -46,7 +48,7 @@ class WindowManager {
     void deleteWindow (WINDOW* window);
     void WindowInit (WindowsShown& windowsToShow, writer& ToWrite);
 };
-
+class cursor {};
 class manager {
     public:
     WindowsShown windowsToShow;

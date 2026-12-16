@@ -9,25 +9,16 @@ int main (int argc, char* argv[]) {
     cbreak ();
     refresh ();
     MyManager.windowManager.WindowInit (MyManager.windowsToShow, MyManager.ToWrite);
-    refresh ();
-    wrefresh (MyManager.windowsToShow.MainWindow);
-
-    wrefresh (MyManager.windowsToShow.userWindow);
-    refresh ();
     MyManager.InputData.SaveDataFilePasswd (MyManager.InputData.passwdData);
     MyManager.InputData.SaveDataFileGroup (MyManager.InputData.etcgroupData);
     MyManager.InputData.ConnectivityGID (MyManager.InputData.etcgroupData,
     MyManager.InputData.passwdData, MyManager.InputData.connector);
-
-    std::cout << "PASSWD: " << '\n';
-
+    MyManager.ToWrite.writeUsernameGroup (
+    MyManager.windowsToShow.userWindow, MyManager.InputData.connector);
     wrefresh (MyManager.windowsToShow.userWindow);
     refresh ();
     ch = getch ();
     endwin ();
-    for (auto x : MyManager.InputData.connector) {
-        std::cout << x.first << " " << x.second << '\n';
-    }
 
     return 0;
 }

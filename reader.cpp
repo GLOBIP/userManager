@@ -79,7 +79,7 @@ std::map<std::string, std::string>& connector) {
 
         for (int j{}; j < passwdData[3].size (); j++) {
             if (etcgroupData[2][i] == passwdData[3][j]) {
-                connector.insert ({ etcgroupData[2][i], passwdData[0][j] });
+                connector.insert ({ etcgroupData[0][i], passwdData[0][j] });
             }
         }
     }
