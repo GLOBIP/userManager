@@ -15,26 +15,41 @@ struct WindowsShown {
 struct TextWindows {
     bool windowBorders{ false };
     std::vector<WINDOW*> text_userWindow{};
-    std::vector<WINDOW*> text_InfoWindow{};
+    WINDOW* text_InfoWindow{};
+};
+struct MainWindowStatistics {
+    int height{ 25 };
+    int width{ 120 };
+    int starty = (LINES - height) / 2;
+    int startx = (COLS - width) / 2;
+};
+struct UserWindowStatisctics {
+    MainWindowStatistics mainWindowstats;
+    int widthUser{ mainWindowstats.width / 4 };
+    int heightUser{ mainWindowstats.height - 5 };
+    int startxUser{ mainWindowstats.startx + 5 };
+    int startyUser{ mainWindowstats.starty + 2 };
+};
+struct InfoWindowStatistics {
+    MainWindowStatistics mainWindowstats;
+    int widthInfo{ mainWindowstats.width / 2 };
+    int heightInfo{ mainWindowstats.height - 5 };
+    int startxInfo{ mainWindowstats.startx + 5 + mainWindowstats.width / 4 };
+    int startyInfo{ mainWindowstats.starty + 2 };
 };
 class writer {
     public:
     void MakeSignature (WINDOW* window, const char* signature);
     void writeMessage (WINDOW* window, const char* message, int x, int y);
+
     void writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
-
     std::map<std::string, std::string> connector,
-    int width,
-    int height,
-    int startxUser,
-    int startyUser);
-    void writeDataUser (std::vector<WINDOW*>& text_InfoWindow,
+    UserWindowStatisctics UserWindowStats);
 
-    std::array<std::vector<std::string>, 7> passwdData,
-    int width,
-    int height,
-    int startxUser,
-    int startyUser);
+    std::vector<std::string> informationArray{};
+
+    void writeDataUser (std::array<std::vector<std::string>, 7> passwdData,
+    std::vector<std::string>& informationArray);
 };
 class reader {
 
@@ -53,35 +68,29 @@ class reader {
 };
 class WindowManager {
     public:
-    int height{ 25 };
-    int width{ 120 };
-    int starty = (LINES - height) / 2;
-    int startx = (COLS - width) / 2;
-
-    int widthUser{ width / 4 };
-    int heightUser{ height - 5 };
-    int startxUser{ startx + 5 };
-    int startyUser{ starty + 2 };
-
-    int widthInfo{ width / 2 };
-    int heightInfo{ height - 5 };
-    int startxInfo{ startx + 5 + width / 4 };
-    int startyInfo{ starty + 2 };
-
     WINDOW* createWindow (WINDOW* window, int width, int height, int startx, int starty, bool borders);
     void deleteWindow (WINDOW* window);
-    void WindowInit (WindowsShown& windowsToShow, writer& ToWrite);
+    void WindowInit (WindowsShown& windowsToShow,
+    writer& ToWrite,
+    TextWindows& infoWindow,
+    InfoWindowStatistics InfoWindowStats,
+    MainWindowStatistics MainStats,
+    UserWindowStatisctics UserWindowStats);
 };
 class cursor {
     int character{};
 
     public:
-    void CursorTack (const std::vector<WINDOW*>& text_userWindow);
+    void CursorTack (struct TextWindows& text_windows, std::vector<std::string> informationArray);
+    void WriteInfoOfUser (int Cursor, WINDOW* text_InfoWindow, std::vector<std::string> informationArray);
 };
 class manager {
     public:
     WindowsShown windowsToShow;
     TextWindows windowsToWrite;
+    MainWindowStatistics MainWindowStats;
+    UserWindowStatisctics UserWindowStats;
+    InfoWindowStatistics InfoWindowStats;
     WindowManager windowManager;
     writer ToWrite;
     reader InputData;

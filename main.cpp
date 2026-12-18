@@ -11,7 +11,9 @@ int main (int argc, char* argv[]) {
     manager MyManager;
     cbreak ();
     refresh ();
-    MyManager.windowManager.WindowInit (MyManager.windowsToShow, MyManager.ToWrite);
+    MyManager.windowManager.WindowInit (MyManager.windowsToShow,
+    MyManager.ToWrite, MyManager.windowsToWrite, MyManager.InfoWindowStats,
+    MyManager.MainWindowStats, MyManager.UserWindowStats);
 
     MyManager.InputData.SaveDataFilePasswd (MyManager.InputData.passwdData);
 
@@ -21,16 +23,12 @@ int main (int argc, char* argv[]) {
     MyManager.InputData.passwdData, MyManager.InputData.connector);
 
     MyManager.ToWrite.writeUsernameGroup (MyManager.windowsToWrite.text_userWindow,
-    MyManager.InputData.connector, MyManager.windowManager.widthUser,
-    MyManager.windowManager.heightUser, MyManager.windowManager.startxUser,
-    MyManager.windowManager.startyUser);
-    MyManager.ToWrite.writeDataUser (MyManager.windowsToWrite.text_InfoWindow,
-    MyManager.InputData.passwdData, MyManager.windowManager.widthInfo,
-    MyManager.windowManager.heightInfo, MyManager.windowManager.startxInfo,
-    MyManager.windowManager.startyInfo);
+    MyManager.InputData.connector, MyManager.UserWindowStats);
+    MyManager.ToWrite.writeDataUser (
+    MyManager.InputData.passwdData, MyManager.ToWrite.informationArray);
     wrefresh (MyManager.windowsToShow.userWindow);
     refresh ();
-    // MyManager.myCursor.CursorTack (MyManager.windowsToWrite.text_userWindow);
+    MyManager.myCursor.CursorTack (MyManager.windowsToWrite, MyManager.ToWrite.informationArray);
     ch = getch ();
     endwin ();
 

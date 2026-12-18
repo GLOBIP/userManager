@@ -18,16 +18,27 @@ void WindowManager::deleteWindow (WINDOW* window) {
     wrefresh (window);
     delwin (window);
 }
-void WindowManager::WindowInit (WindowsShown& windowsToShow, writer& ToWrite) {
-    windowsToShow.MainWindow = createWindow (windowsToShow.MainWindow, width,
-    height, startx, starty, windowsToShow.windowBorders);
+void WindowManager::WindowInit (WindowsShown& windowsToShow,
+writer& ToWrite,
+TextWindows& text_infoWindow,
+InfoWindowStatistics InfoWindowStats,
+MainWindowStatistics MainStats,
+UserWindowStatisctics UserWindowStats) {
+    windowsToShow.MainWindow = createWindow (windowsToShow.MainWindow, MainStats.width,
+    MainStats.height, MainStats.startx, MainStats.starty, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.MainWindow, "MAIN WINDOW");
 
     windowsToShow.userWindow = createWindow (windowsToShow.userWindow,
-    width / 4, height - 5, startx + 5, starty + 2, windowsToShow.windowBorders);
+    UserWindowStats.widthUser, UserWindowStats.heightUser, UserWindowStats.startxUser,
+    UserWindowStats.startyUser, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.userWindow, "USER WINDOW");
 
-    windowsToShow.InfoWindow = createWindow (windowsToShow.InfoWindow, width / 2,
-    height - 5, startx + 5 + width / 4, starty + 2, windowsToShow.windowBorders);
+    windowsToShow.InfoWindow = createWindow (windowsToShow.InfoWindow,
+    InfoWindowStats.widthInfo, InfoWindowStats.heightInfo, InfoWindowStats.startxInfo,
+    InfoWindowStats.startyInfo, windowsToShow.windowBorders);
     ToWrite.MakeSignature (windowsToShow.InfoWindow, "INFO WINDOW");
+
+    text_infoWindow.text_InfoWindow = newwin (InfoWindowStats.heightInfo - 2,
+    InfoWindowStats.widthInfo - 2, InfoWindowStats.startyInfo + 1,
+    InfoWindowStats.startxInfo + 1); // MAKE A WINDOW ALSO:)
 }

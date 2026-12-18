@@ -14,10 +14,7 @@ void writer::writeMessage (WINDOW* window, const char* message, int x, int y) {
 }
 void writer::writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
 std::map<std::string, std::string> connector,
-int width,
-int height,
-int startxUser,
-int startyUser) {
+struct UserWindowStatisctics UserWindowStats) {
     std::string ToShowData{};
     int y{ 1 };
     int counter{};
@@ -28,7 +25,8 @@ int startyUser) {
         ToShowData += " - ";
         ToShowData += data.second;
 
-        text_userWindow.push_back (newwin (3, width - 1, startyUser + y, startxUser + 1));
+        text_userWindow.push_back (newwin (3, UserWindowStats.widthUser - 1,
+        UserWindowStats.startyUser + y, UserWindowStats.startxUser + 1));
         box (text_userWindow[counter], 0, 0);
         mvwprintw (text_userWindow[counter], 1, 1, ToShowData.c_str ());
 
@@ -39,34 +37,24 @@ int startyUser) {
         y = y + 3;
     }
 }
-void writer::writeDataUser (std::vector<WINDOW*>& text_InfoWindow,
-
-std::array<std::vector<std::string>, 7> passwdData,
-int width,
-int height,
-int startxUser,
-int startyUser) {
-    int index{};
-    int counter{};
-    int minusY{ 3 };
+void writer::writeDataUser (std::array<std::vector<std::string>, 7> passwdData,
+std::vector<std::string>& informationArray) {
     std::string informationstr{};
-    std::vector<std::string> informationArray{};
-    for (int i{}; i < passwdData[0].size (); i++) {
+    int howManyUsers = passwdData[0].size ();
+    std::string dataType[7] = { "login name", "optional encrypted password",
+        "numerical user ID", "numerical group ID", "user name or comment field",
+        " user home directory", "optional user command interpreter" };
+    for (int j{}; j < howManyUsers; j++) {
         informationstr = "";
-        for (auto information : passwdData) {
-            informationstr += information[i];
+        for (int i{}; i < 7; i++) { // 7 is size of passwdData parts
+            informationstr += dataType[i];
+            informationstr += ": ";
+            informationstr += passwdData[i][j];
+            informationstr += "\n\n";
         }
         informationArray.push_back (informationstr);
     }
-    for (int j{}; j < informationArray.size (); j++) {
-        text_InfoWindow.push_back (
-        newwin (height - 2, width - 2, startyUser + 1, startxUser + 1));
-        box (text_InfoWindow[counter], 0, 0);
-        mvwprintw (text_InfoWindow[counter], 1, 1, informationArray[j].c_str ());
-
-        wrefresh (text_InfoWindow[counter]);
-        refresh ();
-
-        counter++;
-    }
+    // WE'VE GOT ALL INFO ABOUT ALL USERS IN informationArray
+    //  j - USERS
+    //  i - INFO WHICH INFO
 }
