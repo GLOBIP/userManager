@@ -8,7 +8,7 @@ int main (int argc, char* argv[]) {
     init_pair (1, COLOR_BLACK, COLOR_WHITE);
     init_pair (2, COLOR_WHITE, COLOR_BLACK);
     int ch;
-    manager MyManager;
+    pairager MyManager;
     cbreak ();
     refresh ();
     MyManager.windowManager.WindowInit (MyManager.windowsToShow,
@@ -22,8 +22,8 @@ int main (int argc, char* argv[]) {
     MyManager.InputData.ConnectivityGID (MyManager.InputData.etcgroupData,
     MyManager.InputData.passwdData, MyManager.InputData.connector);
 
-    MyManager.ToWrite.writeUsernameGroup (MyManager.windowsToWrite.text_userWindow,
-    MyManager.InputData.connector, MyManager.UserWindowStats);
+    MyManager.ToWrite.writeUsername (MyManager.windowsToWrite.text_userWindow,
+    MyManager.InputData.connector, MyManager.InputData.passwdData, MyManager.UserWindowStats);
     MyManager.ToWrite.writeDataUser (
     MyManager.InputData.passwdData, MyManager.ToWrite.informationArray);
     wrefresh (MyManager.windowsToShow.userWindow);

@@ -12,19 +12,17 @@ void writer::MakeSignature (WINDOW* window, const char* signature) {
 void writer::writeMessage (WINDOW* window, const char* message, int x, int y) {
     mvwprintw (window, y, x, message);
 }
-void writer::writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
-std::map<std::string, std::string> connector,
+void writer::writeUsername (std::vector<WINDOW*>& text_userWindow,
+std::vector<std::pair<std::string, std::string>> connector,
+const std::array<std::vector<std::string>, 7>& passwdData,
 struct UserWindowStatisctics UserWindowStats) {
     std::string ToShowData{};
     int y{ 1 };
     int counter{};
     WINDOW* newWindow{};
-    for (auto data : connector) {
+    for (int i{}; i < passwdData[0].size (); i++) {
 
-        ToShowData += data.first;
-        ToShowData += " - ";
-        ToShowData += data.second;
-
+        ToShowData = passwdData[0][i];
         text_userWindow.push_back (newwin (3, UserWindowStats.widthUser - 1,
         UserWindowStats.startyUser + y, UserWindowStats.startxUser + 1));
         box (text_userWindow[counter], 0, 0);
@@ -43,7 +41,7 @@ std::vector<std::string>& informationArray) {
     int howManyUsers = passwdData[0].size ();
     std::string dataType[7] = { "login name", "optional encrypted password",
         "numerical user ID", "numerical group ID", "user name or comment field",
-        " user home directory", "optional user command interpreter" };
+        " user home directory", "optional user compaird interpreter" };
     for (int j{}; j < howManyUsers; j++) {
         informationstr = "";
         for (int i{}; i < 7; i++) { // 7 is size of passwdData parts

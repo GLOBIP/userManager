@@ -2,9 +2,9 @@
 #pragma once
 
 #include <array>
-#include <map>
 #include <ncurses.h>
 #include <string>
+#include <utility>
 #include <vector>
 struct WindowsShown {
     bool windowBorders{ true };
@@ -42,8 +42,9 @@ class writer {
     void MakeSignature (WINDOW* window, const char* signature);
     void writeMessage (WINDOW* window, const char* message, int x, int y);
 
-    void writeUsernameGroup (std::vector<WINDOW*>& text_userWindow,
-    std::map<std::string, std::string> connector,
+    void writeUsername (std::vector<WINDOW*>& text_userWindow,
+    std::vector<std::pair<std::string, std::string>> connector,
+    const std::array<std::vector<std::string>, 7>& passwdData,
     UserWindowStatisctics UserWindowStats);
 
     std::vector<std::string> informationArray{};
@@ -58,13 +59,13 @@ class reader {
     public:
     std::array<std::vector<std::string>, 7> passwdData{};
     std::array<std::vector<std::string>, 4> etcgroupData{};
-    std::map<std::string, std::string> connector{};
+    std::vector<std::pair<std::string, std::string>> connector{};
 
     void SaveDataFileGroup (std::array<std::vector<std::string>, 4>& etcgroupData);
     void SaveDataFilePasswd (std::array<std::vector<std::string>, 7>& passwdData);
     void ConnectivityGID (const std::array<std::vector<std::string>, 4>& etcgroupData,
     const std::array<std::vector<std::string>, 7>& passwdData,
-    std::map<std::string, std::string>& connector);
+    std::vector<std::pair<std::string, std::string>>& connector);
 };
 class WindowManager {
     public:
@@ -84,7 +85,7 @@ class cursor {
     void CursorTack (struct TextWindows& text_windows, std::vector<std::string> informationArray);
     void WriteInfoOfUser (int Cursor, WINDOW* text_InfoWindow, std::vector<std::string> informationArray);
 };
-class manager {
+class pairager {
     public:
     WindowsShown windowsToShow;
     TextWindows windowsToWrite;

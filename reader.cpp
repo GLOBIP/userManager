@@ -2,8 +2,8 @@
 #include <array>
 #include <fstream>
 
-#include <map>
 #include <string>
+#include <utility>
 #include <vector>
 void reader::readFile (const char* path, std::vector<std::string>& etc) {
     std::ifstream userplik (path);
@@ -23,7 +23,7 @@ void reader::SaveDataFilePasswd (std::array<std::vector<std::string>, 7>& passwd
     // 3 - numerical_group_ID
     // 4 - user_name_comment
     // 5 user_home_dir
-    // 6 - user_command_interpreter
+    // 6 - user_compaird_interpreter
     for (int i{}; i < etcPasswd.size (); i++) { // PO KAZDYM KONCIE
                                                 // CLEARING userData ARRAY
         for (int j{}, whichUserData{}; j < etcPasswd[i].length (); j++) { // PO LITERCE LINIJKI
@@ -73,13 +73,13 @@ void reader::SaveDataFileGroup (std::array<std::vector<std::string>, 4>& etcgrou
 
 void reader::ConnectivityGID (const std::array<std::vector<std::string>, 4>& etcgroupData,
 const std::array<std::vector<std::string>, 7>& passwdData,
-std::map<std::string, std::string>& connector) {
+std::vector<std::pair<std::string, std::string>>& connector) {
 
     for (int i{}; i < etcgroupData[2].size (); i++) {
 
         for (int j{}; j < passwdData[3].size (); j++) {
             if (etcgroupData[2][i] == passwdData[3][j]) {
-                connector.insert ({ etcgroupData[0][i], passwdData[0][j] });
+                connector.push_back ({ etcgroupData[0][i], passwdData[0][j] });
             }
         }
     }
